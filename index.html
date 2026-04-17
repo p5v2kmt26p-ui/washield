@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASHIELD — Premium Auto Detailing, Abu Dhabi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════════════ */
+:root {
+  --black:    #080808;
+  --black2:   #0f0f0f;
+  --black3:   #161616;
+  --black4:   #1e1e1e;
+  --gold:     #C9A851;
+  --gold2:    #E2C07C;
+  --gold3:    #F5DFA0;
+  --gold-dim: rgba(201,168,81,0.10);
+  --gold-glow:rgba(201,168,81,0.22);
+  --cream:    #F0EAD6;
+  --cream2:   #B8A88A;
+  --cream3:   rgba(240,234,214,0.38);
+  --border:   rgba(201,168,81,0.14);
+  --border2:  rgba(201,168,81,0.30);
+  --font-d:   'Cormorant Garamond', Georgia, serif;
+  --font-b:   'Jost', -apple-system, sans-serif;
+  --mw:       1120px;
+  --hh:       76px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--black);
+  color:var(--cream);
+  font-family:var(--font-b);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+::selection{background:rgba(201,168,81,0.28);color:var(--cream);}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:rgba(201,168,81,0.3);border-radius:2px;}
+
+/* ═══════════════════════════════════════════
+   GRAIN TEXTURE OVERLAY
+═══════════════════════════════════════════ */
+body::after{
+  content:'';
+  position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.35;mix-blend-mode:overlay;
+}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:var(--hh);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;
+  background:rgba(8,8,8,0.88);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  border-bottom:1px solid var(--border);
+  transition:border-color 0.3s,background 0.3s;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:11px;
+  text-decoration:none;
+}
+.nav-logo-shield{
+  width:32px;height:36px;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.nav-logo-shield svg{width:32px;height:36px;}
+.nav-logo-text{
+  font-family:var(--font-d);
+  font-size:1.25rem;font-weight:600;
+  letter-spacing:0.12em;
+  color:var(--gold2);
+  text-transform:uppercase;
+}
+.nav-center{display:flex;gap:0;list-style:none;}
+.nav-center a{
+  color:var(--cream2);text-decoration:none;
+  font-size:0.7rem;font-weight:400;letter-spacing:0.18em;
+  text-transform:uppercase;
+  padding:8px 18px;
+  transition:color 0.2s;
+  position:relative;
+}
+.nav-center a::after{
+  content:'';position:absolute;bottom:4px;left:18px;right:18px;
+  height:1px;background:var(--gold);
+  transform:scaleX(0);transition:transform 0.25s;
+}
+.nav-center a:hover{color:var(--cream);}
+.nav-center a:hover::after{transform:scaleX(1);}
+.nav-book{
+  background:transparent;color:var(--gold);
+  padding:9px 22px;
+  border:1px solid var(--gold);
+  text-decoration:none;
+  font-family:var(--font-b);
+  font-size:0.7rem;font-weight:500;letter-spacing:0.18em;
+  text-transform:uppercase;
+  transition:background 0.2s,color 0.2s,box-shadow 0.2s;
+}
+.nav-book:hover{
+  background:var(--gold);color:var(--black);
+  box-shadow:0 0 28px rgba(201,168,81,0.35);
+}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero{
+  min-height:100vh;
+  padding:calc(var(--hh) + 80px) 48px 0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 80px;
+  align-items:center;
+  max-width:var(--mw);
+  margin:0 auto;
+  position:relative;
+}
+.hero-bg{
+  position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 40%, rgba(201,168,81,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(201,168,81,0.03) 0%, transparent 60%),
+    var(--black);
+}
+
+/* Gold ornamental line top of hero */
+.hero::before{
+  content:'';
+  position:absolute;
+  top:calc(var(--hh) + 24px);
+  left:48px;right:48px;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity:0.3;
+}
+
+.hero-left{
+  padding-bottom:100px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold2);
+  margin-bottom:36px;
+}
+.hero-badge-line{width:32px;height:1px;background:var(--gold);}
+.hero h1{
+  font-family:var(--font-d);
+  font-size:clamp(3rem,5.5vw,4.75rem);
+  font-weight:300;
+  line-height:1.12;
+  letter-spacing:-0.01em;
+  color:var(--cream);
+  margin-bottom:12px;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--gold2);
+  font-weight:400;
+}
+.hero-rule{
+  width:64px;height:1px;
+  background:var(--gold);
+  margin:28px 0;
+}
+.hero-sub{
+  font-size:0.95rem;
+  font-weight:300;
+  color:var(--cream2);
+  max-width:420px;
+  line-height:1.85;
+  margin-bottom:44px;
+  letter-spacing:0.01em;
+}
+.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+.btn-gold{
+  background:var(--gold);color:var(--black);
+  padding:13px 30px;
+  text-decoration:none;
+  font-family:var(--font-b);
+  font-size:0.7rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:background 0.2s,box-shadow 0.2s,transform 0.2s;
+  position:relative;overflow:hidden;
+}
+.btn-gold::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%);
+  transform:translateX(-100%);
+  transition:transform 0.5s;
+}
+.btn-gold:hover::after{transform:translateX(100%);}
+.btn-gold:hover{
+  background:var(--gold2);
+  box-shadow:0 8px 40px rgba(201,168,81,0.4);
+  transform:translateY(-1px);
+}
+.btn-outline{
+  background:transparent;color:var(--cream2);
+  padding:13px 30px;
+  text-decoration:none;
+  font-family:var(--font-b);
+  font-size:0.7rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;
+  border:1px solid rgba(240,234,214,0.2);
+  transition:border-color 0.2s,color 0.2s;
+}
+.btn-outline:hover{border-color:rgba(240,234,214,0.5);color:var(--cream);}
+
+/* Hero stats inline */
+.hero-stats{
+  display:flex;gap:0;
+  margin-top:52px;
+  border-top:1px solid var(--border);
+  padding-top:32px;
+}
+.h-stat{
+  padding:0 32px 0 0;
+  margin-right:32px;
+  border-right:1px solid var(--border);
+}
+.h-stat:last-child{border-right:none;}
+.h-stat-num{
+  font-family:var(--font-d);
+  font-size:2.25rem;font-weight:300;
+  color:var(--gold2);
+  line-height:1;margin-bottom:6px;
+  letter-spacing:-0.01em;
+}
+.h-stat-lbl{
+  font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--cream3);font-weight:400;
+}
+
+/* Hero right — photo showcase */
+.hero-right{
+  padding-bottom:100px;
+  display:flex;align-items:center;
+  justify-content:center;
+}
+.hero-photo-frame{
+  width:100%;
+  max-width:520px;
+  position:relative;
+}
+/* Gold corner ornaments */
+.hero-photo-frame::before,
+.hero-photo-frame::after{
+  content:'';position:absolute;
+  width:28px;height:28px;
+  z-index:3;
+}
+.hero-photo-frame::before{
+  top:-3px;left:-3px;
+  border-top:2px solid var(--gold);
+  border-left:2px solid var(--gold);
+}
+.hero-photo-frame::after{
+  bottom:-3px;right:-3px;
+  border-bottom:2px solid var(--gold);
+  border-right:2px solid var(--gold);
+}
+.corner-tr,
+.corner-bl{
+  position:absolute;
+  width:28px;height:28px;
+  z-index:3;
+}
+.corner-tr{top:-3px;right:-3px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);}
+.corner-bl{bottom:-3px;left:-3px;border-bottom:2px solid var(--gold);border-left:2px solid var(--gold);}
+.hero-photo-inner{
+  position:relative;
+  overflow:hidden;
+}
+.hero-photo-inner img{
+  width:100%;
+  display:block;
+  object-fit:cover;
+}
+.hero-photo-inner::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(8,8,8,0.55) 0%, transparent 50%);
+}
+.photo-badge{
+  position:absolute;bottom:20px;left:20px;right:20px;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.photo-badge-left{
+  display:flex;align-items:center;gap:10px;
+}
+.photo-badge-shield{
+  width:38px;height:42px;
+}
+.photo-badge-text{
+  font-family:var(--font-d);
+  font-size:1.1rem;font-weight:600;
+  color:var(--gold2);
+  letter-spacing:0.06em;
+  text-shadow:0 1px 8px rgba(0,0,0,0.8);
+}
+.photo-badge-sub{
+  font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--cream3);
+  text-shadow:0 1px 4px rgba(0,0,0,0.8);
+}
+.photo-badge-stars{
+  font-size:0.65rem;letter-spacing:0.06em;
+  color:var(--gold2);
+  text-shadow:0 1px 4px rgba(0,0,0,0.8);
+}
+
+/* ═══════════════════════════════════════════
+   ORNAMENTAL DIVIDER
+═══════════════════════════════════════════ */
+.orn-divider{
+  display:flex;align-items:center;gap:0;
+  padding:0 48px;
+  max-width:var(--mw);
+  margin:0 auto;
+}
+.orn-line{flex:1;height:1px;background:var(--border);}
+.orn-diamond{
+  width:6px;height:6px;
+  background:var(--gold);
+  transform:rotate(45deg);
+  margin:0 20px;
+  flex-shrink:0;
+}
+
+/* ═══════════════════════════════════════════
+   FEATURES / ABOUT
+═══════════════════════════════════════════ */
+.features{max-width:var(--mw);margin:0 auto;padding:0 48px;}
+
+.feature-block{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:100px;align-items:center;
+  padding:110px 0;
+  border-bottom:1px solid var(--border);
+}
+.feature-block:last-child{border-bottom:none;}
+.feature-block.flip .feature-visual{order:-1;}
+
+.feature-eyebrow{
+  font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+}
+.feature-eyebrow::before{
+  content:'';width:24px;height:1px;background:var(--gold);
+}
+.feature-text h2{
+  font-family:var(--font-d);
+  font-size:clamp(1.9rem,3vw,2.75rem);
+  font-weight:300;
+  line-height:1.2;
+  letter-spacing:-0.005em;
+  color:var(--cream);
+  margin-bottom:24px;
+}
+.feature-text h2 em{font-style:italic;color:var(--gold2);}
+.feature-text p{
+  font-size:0.9rem;
+  font-weight:300;
+  color:var(--cream2);
+  line-height:1.85;
+  margin-bottom:14px;
+}
+.feature-link{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--gold);text-decoration:none;
+  font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;
+  font-weight:500;
+  margin-top:24px;
+  transition:gap 0.2s,opacity 0.2s;
+}
+.feature-link:hover{gap:14px;opacity:0.8;}
+
+/* Feature Visual Panels */
+.feature-visual{
+  background:var(--black2);
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.feature-visual::before,
+.feature-visual::after{
+  content:'';position:absolute;
+  width:18px;height:18px;
+}
+.feature-visual::before{top:-1px;left:-1px;border-top:1px solid var(--gold2);border-left:1px solid var(--gold2);}
+.feature-visual::after{bottom:-1px;right:-1px;border-bottom:1px solid var(--gold2);border-right:1px solid var(--gold2);}
+.fv-inner{padding:36px;}
+
+/* Ceramic stats panel */
+.ceramic-display{
+  display:flex;flex-direction:column;gap:20px;
+}
+.ceramic-headline{
+  font-family:var(--font-d);
+  font-size:3.5rem;font-weight:300;
+  color:var(--gold2);
+  line-height:1;
+  letter-spacing:-0.02em;
+  display:flex;align-items:baseline;gap:10px;
+}
+.ceramic-headline small{
+  font-family:var(--font-b);
+  font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--cream3);font-weight:300;
+}
+.ceramic-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.ceramic-cell{
+  background:var(--black2);
+  padding:20px 16px;
+  text-align:center;
+}
+.ceramic-cell-val{
+  font-family:var(--font-d);
+  font-size:2rem;font-weight:400;
+  color:var(--gold2);line-height:1;
+  margin-bottom:6px;
+}
+.ceramic-cell-lbl{
+  font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--cream3);
+}
+.ceramic-bar-row{margin-top:8px;}
+.ceramic-bar-label{
+  display:flex;justify-content:space-between;
+  font-size:0.72rem;color:var(--cream3);
+  font-weight:300;letter-spacing:0.04em;
+  margin-bottom:6px;
+}
+.ceramic-bar-track{
+  height:2px;background:rgba(255,255,255,0.06);
+}
+.ceramic-bar-fill{
+  height:100%;
+  background:linear-gradient(90deg, var(--gold), var(--gold2));
+}
+
+/* Reviews panel */
+.rv-list{display:flex;flex-direction:column;gap:0;}
+.rv-item{
+  border-bottom:1px solid var(--border);
+  padding:20px 0;
+  display:flex;align-items:flex-start;gap:16px;
+}
+.rv-item:last-child{border-bottom:none;}
+.rv-avatar{
+  width:40px;height:40px;
+  border:1px solid var(--border2);
+  background:var(--gold-dim);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-d);
+  font-size:0.875rem;font-weight:600;color:var(--gold2);
+  flex-shrink:0;
+  letter-spacing:0.04em;
+}
+.rv-info{flex:1;}
+.rv-name{
+  font-family:var(--font-b);
+  font-size:0.8rem;font-weight:500;
+  color:var(--cream);letter-spacing:0.03em;
+  margin-bottom:4px;
+}
+.rv-stars{
+  font-size:0.6rem;color:var(--gold2);letter-spacing:3px;margin-bottom:6px;
+}
+.rv-text{
+  font-size:0.8rem;font-weight:300;
+  color:var(--cream2);line-height:1.65;
+  font-style:italic;
+}
+.rv-source{
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--cream3);margin-top:8px;
+}
+
+/* Services grid panel */
+.sv-list{display:flex;flex-direction:column;gap:0;}
+.sv-row{
+  display:flex;align-items:center;gap:18px;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  transition:background 0.2s;
+}
+.sv-row:last-child{border-bottom:none;}
+.sv-num{
+  font-family:var(--font-d);
+  font-size:0.75rem;font-weight:400;
+  color:var(--gold);
+  width:24px;flex-shrink:0;
+  letter-spacing:0.04em;
+}
+.sv-name{
+  flex:1;
+  font-size:0.8rem;font-weight:400;
+  color:var(--cream);letter-spacing:0.03em;
+}
+.sv-tag{
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--cream3);
+}
+
+/* ═══════════════════════════════════════════
+   STATS BAR
+═══════════════════════════════════════════ */
+.stats-bar{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:72px 48px;
+  background:var(--black2);
+  position:relative;overflow:hidden;
+}
+.stats-bar::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:400px;
+  background:radial-gradient(ellipse, rgba(201,168,81,0.05) 0%, transparent 65%);
+  pointer-events:none;
+}
+.stats-inner{
+  max-width:var(--mw);margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;position:relative;
+}
+.stat-block{
+  text-align:center;padding:0 32px;position:relative;
+}
+.stat-block+.stat-block::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:var(--border);
+}
+.stat-num{
+  font-family:var(--font-d);
+  font-size:clamp(2.5rem,4.5vw,3.75rem);
+  font-weight:300;
+  color:var(--gold2);
+  line-height:1;margin-bottom:10px;
+  letter-spacing:-0.02em;
+}
+.stat-lbl{
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--cream3);font-weight:400;
+}
+
+/* ═══════════════════════════════════════════
+   SERVICES SECTION
+═══════════════════════════════════════════ */
+.services-section{
+  max-width:var(--mw);margin:0 auto;
+  padding:110px 48px;
+}
+.section-header{
+  text-align:center;margin-bottom:72px;
+}
+.section-eyebrow{
+  font-size:0.65rem;letter-spacing:0.24em;text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:20px;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+}
+.section-eyebrow::before,
+.section-eyebrow::after{
+  content:'';width:32px;height:1px;background:var(--gold);
+}
+.section-title{
+  font-family:var(--font-d);
+  font-size:clamp(2.2rem,4.5vw,3.5rem);
+  font-weight:300;
+  letter-spacing:-0.01em;
+  line-height:1.15;
+  color:var(--cream);
+  margin-bottom:16px;
+}
+.section-title em{font-style:italic;color:var(--gold2);}
+.section-sub{
+  font-size:0.9rem;font-weight:300;
+  color:var(--cream2);
+  max-width:440px;margin:0 auto;
+  line-height:1.85;
+}
+.svc-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;
+  border:1px solid var(--border);
+}
+.svc-card{
+  padding:40px 32px;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:background 0.3s;
+  cursor:default;
+}
+.svc-card:nth-child(3n){border-right:none;}
+.svc-card:nth-child(n+4){border-bottom:none;}
+.svc-card::before{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg, var(--gold), var(--gold2));
+  transform:scaleX(0);transition:transform 0.3s;
+}
+.svc-card:hover{background:var(--black2);}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-card-num{
+  font-family:var(--font-d);
+  font-size:0.875rem;font-weight:400;
+  color:var(--gold);
+  letter-spacing:0.06em;
+  margin-bottom:20px;
+  display:block;
+}
+.svc-card-name{
+  font-family:var(--font-d);
+  font-size:1.25rem;font-weight:500;
+  color:var(--cream);
+  letter-spacing:-0.01em;
+  margin-bottom:12px;
+  line-height:1.25;
+}
+.svc-card-desc{
+  font-size:0.82rem;font-weight:300;
+  color:var(--cream2);
+  line-height:1.8;
+}
+
+/* ═══════════════════════════════════════════
+   BOTTOM CTA
+═══════════════════════════════════════════ */
+.bottom-cta{
+  position:relative;overflow:hidden;
+  border-top:1px solid var(--border);
+  padding:140px 48px;
+  text-align:center;
+  background:var(--black2);
+}
+.cta-bg-glow{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:700px;height:500px;
+  background:radial-gradient(ellipse, rgba(201,168,81,0.07) 0%, transparent 65%);
+  pointer-events:none;
+}
+.cta-eyebrow{
+  font-size:0.65rem;letter-spacing:0.24em;text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:28px;position:relative;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+}
+.cta-eyebrow::before,.cta-eyebrow::after{
+  content:'';width:24px;height:1px;background:var(--gold);
+}
+.bottom-cta h2{
+  font-family:var(--font-d);
+  font-size:clamp(2.5rem,5.5vw,4.5rem);
+  font-weight:300;
+  line-height:1.1;
+  letter-spacing:-0.01em;
+  color:var(--cream);
+  margin-bottom:20px;
+  position:relative;
+}
+.bottom-cta h2 em{
+  font-style:italic;color:var(--gold2);
+}
+.bottom-cta p{
+  font-size:0.9rem;font-weight:300;
+  color:var(--cream2);
+  max-width:400px;margin:0 auto 44px;
+  line-height:1.85;
+  position:relative;
+}
+.cta-actions{
+  display:flex;gap:16px;justify-content:center;
+  position:relative;flex-wrap:wrap;
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+.contact-section{
+  max-width:var(--mw);margin:0 auto;
+  padding:110px 48px;
+  display:grid;grid-template-columns:1fr 1.05fr;gap:100px;
+}
+.contact-info-eyebrow{
+  font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+}
+.contact-info-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold);}
+.contact-info-title{
+  font-family:var(--font-d);
+  font-size:clamp(1.6rem,2.8vw,2.25rem);
+  font-weight:300;
+  letter-spacing:-0.005em;
+  color:var(--cream);
+  margin-bottom:14px;
+  line-height:1.25;
+}
+.contact-info-sub{
+  font-size:0.875rem;font-weight:300;
+  color:var(--cream2);
+  line-height:1.85;margin-bottom:40px;
+}
+.info-rows{display:flex;flex-direction:column;gap:0;}
+.info-row{
+  display:flex;align-items:center;gap:16px;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+.info-row:last-child{border-bottom:none;}
+.info-icon{
+  width:40px;height:40px;flex-shrink:0;
+  border:1px solid var(--border2);
+  background:var(--gold-dim);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.875rem;
+}
+.info-lbl{
+  font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--cream3);margin-bottom:3px;
+}
+.info-val{
+  font-size:0.875rem;font-weight:400;
+  color:var(--cream);letter-spacing:0.01em;
+}
+.form-card{
+  background:var(--black2);
+  border:1px solid var(--border);
+  padding:44px;
+  position:relative;
+}
+.form-card::before,.form-card::after{
+  content:'';position:absolute;
+  width:20px;height:20px;
+}
+.form-card::before{top:-1px;left:-1px;border-top:1px solid var(--gold2);border-left:1px solid var(--gold2);}
+.form-card::after{bottom:-1px;right:-1px;border-bottom:1px solid var(--gold2);border-right:1px solid var(--gold2);}
+.form-card-eyebrow{
+  font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;
+}
+.form-card h3{
+  font-family:var(--font-d);
+  font-size:1.6rem;font-weight:400;
+  color:var(--cream);letter-spacing:-0.01em;
+  margin-bottom:32px;
+  line-height:1.2;
+}
+.fg{margin-bottom:16px;}
+.fg label{
+  display:block;
+  font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--cream3);
+  margin-bottom:8px;font-weight:400;
+}
+.fg input,.fg textarea{
+  width:100%;
+  background:var(--black3);
+  border:1px solid var(--border);
+  padding:12px 16px;
+  color:var(--cream);
+  font-family:var(--font-b);font-size:0.85rem;font-weight:300;
+  outline:none;
+  transition:border-color 0.2s,background 0.2s;
+}
+.fg input:focus,.fg textarea:focus{
+  border-color:var(--gold);
+  background:var(--black4);
+}
+.fg input::placeholder,.fg textarea::placeholder{
+  color:rgba(240,234,214,0.2);
+}
+.fg textarea{resize:vertical;min-height:88px;}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;}
+.check-label{
+  display:flex;align-items:center;gap:8px;
+  font-size:0.75rem;font-weight:300;
+  color:var(--cream2);cursor:pointer;
+  padding:8px 12px;
+  background:var(--black3);border:1px solid var(--border);
+  transition:border-color 0.2s,background 0.2s;
+}
+.check-label:hover{border-color:var(--border2);background:var(--black4);}
+.check-label input{accent-color:var(--gold);width:12px;height:12px;}
+.submit-btn{
+  width:100%;margin-top:8px;
+  background:var(--gold);color:var(--black);
+  border:none;padding:14px;
+  font-family:var(--font-b);
+  font-size:0.68rem;font-weight:600;
+  letter-spacing:0.22em;text-transform:uppercase;
+  cursor:pointer;
+  transition:background 0.2s,box-shadow 0.2s;
+}
+.submit-btn:hover{
+  background:var(--gold2);
+  box-shadow:0 8px 32px rgba(201,168,81,0.35);
+}
+.success-msg{
+  display:none;
+  background:rgba(201,168,81,0.06);
+  border:1px solid rgba(201,168,81,0.3);
+  padding:14px;
+  text-align:center;
+  color:var(--gold2);
+  font-size:0.8rem;
+  font-weight:400;
+  letter-spacing:0.06em;
+  margin-top:12px;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{
+  border-top:1px solid var(--border);
+  padding:72px 48px 36px;
+  background:var(--black);
+}
+.footer-inner{max-width:var(--mw);margin:0 auto;}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;margin-bottom:56px;
+}
+.footer-brand-logo{
+  display:flex;align-items:center;gap:11px;
+  margin-bottom:18px;
+}
+.footer-brand p{
+  font-size:0.8rem;font-weight:300;
+  color:var(--cream3);
+  line-height:1.85;margin-bottom:24px;
+  max-width:240px;
+}
+.footer-socials{display:flex;gap:8px;}
+.social-btn{
+  width:34px;height:34px;
+  background:var(--black2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.875rem;
+  text-decoration:none;
+  transition:border-color 0.2s,background 0.2s;
+}
+.social-btn:hover{background:var(--gold-dim);border-color:var(--border2);}
+.footer-col h4{
+  font-size:0.62rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:20px;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul li a{
+  font-size:0.8rem;font-weight:300;
+  color:var(--cream3);text-decoration:none;
+  transition:color 0.2s;
+  letter-spacing:0.02em;
+}
+.footer-col ul li a:hover{color:var(--cream2);}
+.footer-col ul li{font-size:0.8rem;font-weight:300;color:var(--cream3);letter-spacing:0.02em;}
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{
+  font-size:0.72rem;font-weight:300;color:var(--cream3);
+  letter-spacing:0.04em;
+}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+.fade-up{
+  opacity:0;transform:translateY(32px);
+  transition:opacity 0.75s cubic-bezier(0.22,1,0.36,1),
+              transform 0.75s cubic-bezier(0.22,1,0.36,1);
+}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.d1x{transition-delay:0.08s;}
+.d2x{transition-delay:0.16s;}
+.d3x{transition-delay:0.24s;}
+.d4x{transition-delay:0.32s;}
+
+/* Gold shimmer on hero heading */
+@keyframes shimmer{
+  0%{background-position:-400% center;}
+  100%{background-position:400% center;}
+}
+.shimmer{
+  background:linear-gradient(90deg,
+    var(--gold2) 0%,
+    var(--gold3) 35%,
+    #fff9ee 50%,
+    var(--gold3) 65%,
+    var(--gold2) 100%);
+  background-size:300% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmer 5s linear infinite;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:960px){
+  nav{padding:0 28px;}
+  .hero{grid-template-columns:1fr;gap:0;padding:calc(var(--hh) + 60px) 28px 0;}
+  .hero::before{left:28px;right:28px;}
+  .hero-left{padding-bottom:48px;}
+  .hero-right{padding-bottom:72px;}
+  .feature-block{grid-template-columns:1fr;gap:48px;}
+  .feature-block.flip .feature-visual{order:0;}
+  .contact-section{grid-template-columns:1fr;gap:56px;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .stats-inner{grid-template-columns:repeat(2,1fr);gap:0;}
+  .stat-block:nth-child(odd)+.stat-block::before{display:none;}
+  .stat-block:nth-child(3)::before,.stat-block:nth-child(3),.stat-block:nth-child(4){
+    border-top:1px solid var(--border);
+  }
+  .orn-divider{padding:0 28px;}
+  .features{padding:0 28px;}
+  .services-section{padding:80px 28px;}
+  .contact-section{padding:80px 28px;}
+  footer{padding:64px 28px 32px;}
+  .bottom-cta{padding:100px 28px;}
+  .svc-grid{grid-template-columns:1fr 1fr;}
+  .svc-card:nth-child(3n){border-right:1px solid var(--border);}
+  .svc-card:nth-child(2n){border-right:none;}
+}
+@media(max-width:680px){
+  nav .nav-center{display:none;}
+  nav{padding:0 20px;}
+  .hero h1{font-size:2.6rem;}
+  .svc-grid{grid-template-columns:1fr;}
+  .svc-card{border-right:none;}
+  .svc-card:nth-child(n){border-right:none;}
+  .footer-top{grid-template-columns:1fr;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+  .hero-stats{flex-direction:column;gap:20px;}
+  .h-stat{border-right:none;padding:0;margin:0;border-top:1px solid var(--border);padding-top:20px;}
+  .h-stat:first-child{border-top:none;padding-top:0;}
+}
+@media(max-width:480px){
+  .hero-actions{flex-direction:column;width:100%;}
+  .btn-gold,.btn-outline{width:100%;justify-content:center;text-align:center;}
+  .cta-actions{flex-direction:column;align-items:center;}
+  .checks{grid-template-columns:1fr;}
+  .form-card{padding:28px 20px;}
+  .ceramic-grid{grid-template-columns:1fr 1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero-bg"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-shield">
+      <svg viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 1L2 7V18C2 26 8.5 33 16 35C23.5 33 30 26 30 18V7L16 1Z" stroke="#C9A851" stroke-width="1.2" fill="rgba(201,168,81,0.06)"/>
+        <text x="16" y="22" font-family="Cormorant Garamond,serif" font-size="11" font-weight="600" fill="#E2C07C" text-anchor="middle" letter-spacing="0.5">WS</text>
+      </svg>
+    </div>
+    <div class="nav-logo-text">Washield</div>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-book">Book Now</a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="home">
+  <div class="hero-left fade-up">
+    <div class="hero-badge">
+      <div class="hero-badge-line"></div>
+      Abu Dhabi's Premier Auto Detailing
+    </div>
+    <h1>Your vehicle,<br><em>professionally</em><br>protected.</h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">WASHIELD delivers showroom-quality detailing and ceramic protection in Abu Dhabi. Trusted by 5,000+ vehicle owners on Muroor Road.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-gold">Book an Appointment →</a>
+      <a href="tel:+971527079872" class="btn-outline">+971 52 707 9872</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="h-stat-num">4.8★</div>
+        <div class="h-stat-lbl">Google Rating</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num" data-target="170">0</div>
+        <div class="h-stat-lbl">Reviews</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num" data-target="5000">0</div>
+        <div class="h-stat-lbl">Vehicles Detailed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right fade-up d2x">
+    <div class="hero-photo-frame">
+      <div class="corner-tr"></div>
+      <div class="corner-bl"></div>
+      <div class="hero-photo-inner">
+        <img src="washield-photos.png" alt="WASHIELD — Premium Auto Detailing Abu Dhabi">
+        <div class="photo-badge">
+          <div class="photo-badge-left">
+            <svg class="photo-badge-shield" viewBox="0 0 38 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 1L2 8V21C2 31 9.5 39.5 19 41C28.5 39.5 36 31 36 21V8L19 1Z" stroke="#C9A851" stroke-width="1.5" fill="rgba(201,168,81,0.1)"/>
+              <text x="19" y="26" font-family="Cormorant Garamond,serif" font-size="12" font-weight="600" fill="#E2C07C" text-anchor="middle" letter-spacing="0.5">WS</text>
+            </svg>
+            <div>
+              <div class="photo-badge-text">WASHIELD</div>
+              <div class="photo-badge-sub">Auto Detailing · Abu Dhabi</div>
+            </div>
+          </div>
+          <div class="photo-badge-stars">★★★★★<br><span style="font-size:0.55rem;letter-spacing:0.12em;color:rgba(240,234,214,0.55);">170 Reviews</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ORNAMENTAL DIVIDER ─── -->
+<div class="orn-divider">
+  <div class="orn-line"></div>
+  <div class="orn-diamond"></div>
+  <div class="orn-line"></div>
+</div>
+
+<!-- ─── FEATURES ─── -->
+<div class="features" id="about">
+
+  <!-- Feature 1: Ceramic Coating -->
+  <div class="feature-block fade-up">
+    <div class="feature-text">
+      <div class="feature-eyebrow">Ceramic Coating</div>
+      <h2>Next-level paint protection<br>that lasts <em>years</em></h2>
+      <p>WASHIELD's professional-grade ceramic coating creates an ultra-hard, hydrophobic surface on your vehicle's paint. Water, dust, and UV rays simply slide off — your car stays cleaner, longer.</p>
+      <p>Applied by certified technicians using industry-leading formulas. The result: a mirror-like finish that's also scientifically protected.</p>
+      <a href="#contact" class="feature-link">Book ceramic coating →</a>
+    </div>
+    <div class="feature-visual">
+      <div class="fv-inner">
+        <div class="ceramic-display">
+          <div>
+            <div style="font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream3);margin-bottom:10px;">Hardness Rating</div>
+            <div class="ceramic-headline">9H <small>Mohs Scale</small></div>
+          </div>
+          <div class="ceramic-grid">
+            <div class="ceramic-cell">
+              <div class="ceramic-cell-val">5yr</div>
+              <div class="ceramic-cell-lbl">Protection</div>
+            </div>
+            <div class="ceramic-cell">
+              <div class="ceramic-cell-val">UV+</div>
+              <div class="ceramic-cell-lbl">Shield</div>
+            </div>
+            <div class="ceramic-cell">
+              <div class="ceramic-cell-val">H₂O</div>
+              <div class="ceramic-cell-lbl">Repellent</div>
+            </div>
+          </div>
+          <div>
+            <div class="ceramic-bar-row">
+              <div class="ceramic-bar-label"><span>UV Resistance</span><span>97%</span></div>
+              <div class="ceramic-bar-track"><div class="ceramic-bar-fill" style="width:97%"></div></div>
+            </div>
+            <div class="ceramic-bar-row" style="margin-top:14px;">
+              <div class="ceramic-bar-label"><span>Hydrophobic Effect</span><span>94%</span></div>
+              <div class="ceramic-bar-track"><div class="ceramic-bar-fill" style="width:94%"></div></div>
+            </div>
+            <div class="ceramic-bar-row" style="margin-top:14px;">
+              <div class="ceramic-bar-label"><span>Scratch Resistance</span><span>89%</span></div>
+              <div class="ceramic-bar-track"><div class="ceramic-bar-fill" style="width:89%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature 2: Reviews -->
+  <div class="feature-block flip fade-up" id="reviews">
+    <div class="feature-visual">
+      <div class="fv-inner">
+        <div style="font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream3);margin-bottom:20px;">Verified Customer Reviews</div>
+        <div class="rv-list">
+          <div class="rv-item">
+            <div class="rv-avatar">SM</div>
+            <div class="rv-info">
+              <div class="rv-name">Samir Malik</div>
+              <div class="rv-stars">★★★★★</div>
+              <div class="rv-text">"My car looks brand new after ceramic coating. The transformation is incredible. Best in Abu Dhabi!"</div>
+              <div class="rv-source">Google · Verified</div>
+            </div>
+          </div>
+          <div class="rv-item">
+            <div class="rv-avatar">LS</div>
+            <div class="rv-info">
+              <div class="rv-name">Lina Simone</div>
+              <div class="rv-stars">★★★★★</div>
+              <div class="rv-text">"Professional service, meticulous attention to detail. WASHIELD truly cares about your vehicle."</div>
+              <div class="rv-source">Google · Verified</div>
+            </div>
+          </div>
+          <div class="rv-item">
+            <div class="rv-avatar">OA</div>
+            <div class="rv-info">
+              <div class="rv-name">Osama Al Mazrouei</div>
+              <div class="rv-stars">★★★★★</div>
+              <div class="rv-text">"Best detailing experience. They explained everything and delivered perfect results. Worth every dirham!"</div>
+              <div class="rv-source">Google · Verified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="feature-text">
+      <div class="feature-eyebrow">Trusted Reviews</div>
+      <h2>170 five-star reviews that<br>speak for <em>themselves</em></h2>
+      <p>Every review reflects a vehicle transformed — and a customer who experienced the WASHIELD difference firsthand. Our 4.8-star average isn't just a number.</p>
+      <p>It's the result of relentless precision, premium products, and treating every vehicle as our own.</p>
+      <a href="#contact" class="feature-link">Read all reviews →</a>
+    </div>
+  </div>
+
+  <!-- Feature 3: Services -->
+  <div class="feature-block fade-up">
+    <div class="feature-text">
+      <div class="feature-eyebrow">Full Service Range</div>
+      <h2>Built for every vehicle<br>in <em>Abu Dhabi</em></h2>
+      <p>From daily drivers to luxury exotics, WASHIELD has the services, products, and expertise to protect every paint finish. Whether you need a quick detail or full ceramic protection, we have you covered.</p>
+      <p>Walk in or book ahead — we'll have your vehicle looking showroom-perfect on Muroor Road.</p>
+      <a href="#services" class="feature-link">View all services →</a>
+    </div>
+    <div class="feature-visual">
+      <div class="fv-inner">
+        <div style="font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream3);margin-bottom:24px;">Services Available</div>
+        <div class="sv-list">
+          <div class="sv-row">
+            <div class="sv-num">I</div>
+            <div class="sv-name">Ceramic Coating</div>
+            <div class="sv-tag">2–5 yr protection</div>
+          </div>
+          <div class="sv-row">
+            <div class="sv-num">II</div>
+            <div class="sv-name">Paint Protection Film</div>
+            <div class="sv-tag">Invisible shield</div>
+          </div>
+          <div class="sv-row">
+            <div class="sv-num">III</div>
+            <div class="sv-name">Paint Polishing</div>
+            <div class="sv-tag">Swirl removal</div>
+          </div>
+          <div class="sv-row">
+            <div class="sv-num">IV</div>
+            <div class="sv-name">Interior Detailing</div>
+            <div class="sv-tag">Deep clean</div>
+          </div>
+          <div class="sv-row">
+            <div class="sv-num">V</div>
+            <div class="sv-name">Full Detailing</div>
+            <div class="sv-tag">Inside & out</div>
+          </div>
+          <div class="sv-row">
+            <div class="sv-num">VI</div>
+            <div class="sv-name">UV & Environmental Shield</div>
+            <div class="sv-tag">Abu Dhabi climate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── ORNAMENTAL DIVIDER ─── -->
+<div class="orn-divider" style="margin-top:0;">
+  <div class="orn-line"></div>
+  <div class="orn-diamond"></div>
+  <div class="orn-line"></div>
+</div>
+
+<!-- ─── STATS BAR ─── -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-block fade-up">
+      <div class="stat-num shimmer">4.8★</div>
+      <div class="stat-lbl">Average Google Rating</div>
+    </div>
+    <div class="stat-block fade-up d1x">
+      <div class="stat-num" data-target="170">0</div>
+      <div class="stat-lbl">Verified Customer Reviews</div>
+    </div>
+    <div class="stat-block fade-up d2x">
+      <div class="stat-num" data-target="5000">0</div>
+      <div class="stat-lbl">Vehicles Detailed</div>
+    </div>
+    <div class="stat-block fade-up d3x">
+      <div class="stat-num" data-target="9">0</div>
+      <div class="stat-lbl">Years of Experience</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SERVICES SECTION ─── -->
+<section class="services-section" id="services">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow">What We Offer</div>
+    <h2 class="section-title">Every service your<br><em>vehicle needs</em></h2>
+    <p class="section-sub">Premium detailing packages for every budget, vehicle type, and protection level.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card fade-up d1x">
+      <span class="svc-card-num">01</span>
+      <div class="svc-card-name">Full Vehicle Detailing</div>
+      <div class="svc-card-desc">Complete exterior and interior detailing — from deep cleaning to polish and protection. Your car restored to pristine condition every time.</div>
+    </div>
+    <div class="svc-card fade-up d2x">
+      <span class="svc-card-num">02</span>
+      <div class="svc-card-name">Ceramic Coating</div>
+      <div class="svc-card-desc">Professional-grade ceramic protection lasting 2–5 years. Hydrophobic finish that repels water and shields against UV damage and oxidation.</div>
+    </div>
+    <div class="svc-card fade-up d3x">
+      <span class="svc-card-num">03</span>
+      <div class="svc-card-name">Paint Protection Film</div>
+      <div class="svc-card-desc">Invisible protective film on high-impact areas. Resists scratches, rock chips, and environmental contaminants without altering appearance.</div>
+    </div>
+    <div class="svc-card fade-up d1x">
+      <span class="svc-card-num">04</span>
+      <div class="svc-card-name">Paint Polishing & Correction</div>
+      <div class="svc-card-desc">Remove swirl marks, oxidation and minor scratches. Restore factory gloss and depth to your paint with precision machine polishing.</div>
+    </div>
+    <div class="svc-card fade-up d2x">
+      <span class="svc-card-num">05</span>
+      <div class="svc-card-name">Interior Deep Clean</div>
+      <div class="svc-card-desc">Seats, carpets, air vents — everything cleaned and conditioned. Fresh, like-new interior with every service. Leather care included.</div>
+    </div>
+    <div class="svc-card fade-up d3x">
+      <span class="svc-card-num">06</span>
+      <div class="svc-card-name">UV & Environmental Shield</div>
+      <div class="svc-card-desc">Protect against Abu Dhabi's harsh sun and desert sandstorms. Long-lasting sealant maintains your vehicle's finish in the Gulf climate.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BOTTOM CTA ─── -->
+<section class="bottom-cta">
+  <div class="cta-bg-glow"></div>
+  <div class="cta-eyebrow fade-up">Abu Dhabi · Muroor Road</div>
+  <h2 class="fade-up d1x">Your vehicle deserves<br><em>WASHIELD.</em></h2>
+  <p class="fade-up d2x">Book your appointment today. Professional detailing that protects your investment and keeps your vehicle looking showroom-perfect.</p>
+  <div class="cta-actions fade-up d3x">
+    <a href="#contact" class="btn-gold">Book an Appointment →</a>
+    <a href="tel:+971527079872" class="btn-outline">Call +971 52 707 9872</a>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="contact-section" id="contact">
+  <div>
+    <div class="contact-info-eyebrow">Get In Touch</div>
+    <div class="contact-info-title">Find us on<br>Muroor Road</div>
+    <div class="contact-info-sub">Walk in or book ahead. We'll have your vehicle looking its absolute best.</div>
+    <div class="info-rows">
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-lbl">Location</div>
+          <div class="info-val">Muroor Rd, Abu Dhabi, UAE</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-lbl">Phone</div>
+          <div class="info-val">+971 52 707 9872</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <div>
+          <div class="info-lbl">Working Hours</div>
+          <div class="info-val">Sat–Thu: 8AM–8PM · Fri: 3PM–8PM</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">⭐</div>
+        <div>
+          <div class="info-lbl">Rating</div>
+          <div class="info-val">4.8 Stars · 170 Google Reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="form-card fade-up">
+    <div class="form-card-eyebrow">Reserve Your Service</div>
+    <h3>Book your appointment</h3>
+    <form onsubmit="submitForm(event)">
+      <div class="fg"><label>Full Name *</label><input type="text" placeholder="Your name" required></div>
+      <div class="fg"><label>Phone Number *</label><input type="tel" placeholder="+971 XX XXX XXXX" required></div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      <div class="fg">
+        <label>Services</label>
+        <div class="checks">
+          <label class="check-label"><input type="checkbox"> Full Detailing</label>
+          <label class="check-label"><input type="checkbox"> Ceramic Coating</label>
+          <label class="check-label"><input type="checkbox"> Paint Protection</label>
+          <label class="check-label"><input type="checkbox"> Polishing</label>
+          <label class="check-label"><input type="checkbox"> Interior Clean</label>
+          <label class="check-label"><input type="checkbox"> UV Shield</label>
+        </div>
+      </div>
+      <div class="fg"><label>Notes</label><textarea placeholder="Tell us about your vehicle..."></textarea></div>
+      <button type="submit" class="submit-btn">Send Booking Request →</button>
+      <div class="success-msg" id="successMsg">✓ Thank you — we'll be in touch shortly.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-logo">
+          <svg width="28" height="32" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 1L2 7V18C2 26 8.5 33 16 35C23.5 33 30 26 30 18V7L16 1Z" stroke="#C9A851" stroke-width="1.2" fill="rgba(201,168,81,0.06)"/>
+            <text x="16" y="22" font-family="Cormorant Garamond,serif" font-size="11" font-weight="600" fill="#E2C07C" text-anchor="middle" letter-spacing="0.5">WS</text>
+          </svg>
+          <div class="nav-logo-text">Washield</div>
+        </div>
+        <p>Abu Dhabi's premium auto detailing service — protecting vehicles one shine at a time on Muroor Road.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">📸</a>
+          <a href="#" class="social-btn">👍</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li>Full Detailing</li>
+          <li>Ceramic Coating</li>
+          <li>Paint Protection</li>
+          <li>Paint Polishing</li>
+          <li>Interior Cleaning</li>
+          <li>UV Shield</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>Muroor Rd, Abu Dhabi</li>
+          <li>+971 52 707 9872</li>
+          <li>Sat–Thu: 8AM–8PM</li>
+          <li>Fri: 3PM–8PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 WASHIELD Auto Detailing. All rights reserved.</p>
+      <p>Muroor Road, Abu Dhabi, UAE</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 40) {
+    nav.style.borderBottomColor = 'rgba(201,168,81,0.22)';
+    nav.style.background = 'rgba(8,8,8,0.96)';
+  } else {
+    nav.style.borderBottomColor = 'rgba(201,168,81,0.14)';
+    nav.style.background = 'rgba(8,8,8,0.88)';
+  }
+});
+
+// Fade-up observer
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+// Counter animation
+function animateNum(el) {
+  const t = parseInt(el.dataset.target);
+  if (!t) return;
+  let s = 0;
+  const step = ts => {
+    if (!s) s = ts;
+    const p = Math.min((ts - s) / 1800, 1);
+    const ease = p < 0.5 ? 2 * p * p : -1 + (4 - 2 * p) * p;
+    const val = Math.floor(ease * t);
+    el.textContent = val >= 1000 ? val.toLocaleString() + '+' : val;
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = t >= 1000 ? t.toLocaleString() + '+' : t + (t === 9 ? ' yrs' : '');
+  };
+  requestAnimationFrame(step);
+}
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { animateNum(e.target); cObs.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => cObs.observe(el));
+
+// Form
+function submitForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.submit-btn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('successMsg').style.display = 'block';
+    btn.style.display = 'none';
+  }, 900);
+}
+</script>
+</body>
+</html>
